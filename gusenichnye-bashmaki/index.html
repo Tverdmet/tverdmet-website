@@ -26,10 +26,6 @@
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
           <span>Telegram @tverdmet</span>
         </a>
-        <span class="top-bar-item top-bar-address">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-          <span>Китай, г. Нинбо, район Иньчжоу, пос. Хэнси</span>
-        </span>
       </div>
       <span class="top-bar-slogan">Твёрдый металл. Держит удар</span>
     </div>
@@ -68,107 +64,88 @@
 
   <main>
 
-    <section class="page-header">
+    <section class="page-banner" style="background-image: url('../assets/images/hero-machinery.jpg');">
+      <div class="container">
+        <div class="page-banner-inner">
+          <h1>Гусеничные башмаки</h1>
+          <p class="page-banner-lead">Башмаки (траки) гусениц для бульдозеров и экскаваторов: с одним грунтозацепом (одногребневые), с двумя и тремя грунтозацепами, а также приварные грунтозацепы — ремонтный профиль для восстановления изношенных башмаков.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="breadcrumb-bar">
       <div class="container">
         <nav class="breadcrumbs" aria-label="Хлебные крошки">
           <a href="../">Главная</a>
-          <span>/</span>
+          <span>›</span>
           <a href="../produktsiya/">Продукция</a>
-          <span>/</span>
+          <span>›</span>
           <span>Гусеничные башмаки</span>
         </nav>
-        <h1>Гусеничные башмаки</h1>
-        <p class="page-header-lead">Башмаки (траки) гусениц для бульдозеров и экскаваторов: с одним грунтозацепом (одногребневые), с двумя и тремя грунтозацепами, а также приварные грунтозацепы — ремонтный профиль для восстановления изношенных башмаков.</p>
-        <div class="page-header-meta">
-          <span class="meta-pill">Серий: 4</span><span class="meta-pill">Позиций: 43</span>
-        </div>
       </div>
-    </section>
+    </div>
 
-    <section class="series-overview">
-      <div class="container">
-        <div class="series-cards-grid">
-          
-          <a href="#single-grouser" class="series-mini-card active">
-            <div class="series-mini-card-img">
-              <img src="../assets/images/track-shoes/single-grouser.webp" alt="Башмаки с одним грунтозацепом (одногребневые)" width="800" height="800" loading="lazy">
-            </div>
-            <span class="series-mini-card-title">Башмаки с одним грунтозацепом (одногребневые)</span>
-            <span class="series-mini-card-count">19 поз.</span>
-          </a>
-          <a href="#triple-grouser" class="series-mini-card">
-            <div class="series-mini-card-img">
-              <img src="../assets/images/track-shoes/triple-grouser.webp" alt="Башмаки с тремя грунтозацепами" width="800" height="800" loading="lazy">
-            </div>
-            <span class="series-mini-card-title">Башмаки с тремя грунтозацепами</span>
-            <span class="series-mini-card-count">15 поз.</span>
-          </a>
-          <a href="#double-grouser" class="series-mini-card">
-            <div class="series-mini-card-img">
-              <img src="../assets/images/track-shoes/double-grouser.webp" alt="Башмаки с двумя грунтозацепами" width="800" height="800" loading="lazy">
-            </div>
-            <span class="series-mini-card-title">Башмаки с двумя грунтозацепами</span>
-            <span class="series-mini-card-count">1 поз.</span>
-          </a>
-          <a href="#weld-on-grouser-bars" class="series-mini-card">
-            <div class="series-mini-card-img">
-              <img src="../assets/images/track-shoes/weld-on-grouser-bars.webp" alt="Приварные грунтозацепы (ремонтный профиль)" width="800" height="800" loading="lazy">
-            </div>
-            <span class="series-mini-card-title">Приварные грунтозацепы (ремонтный профиль)</span>
-            <span class="series-mini-card-count">8 поз.</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <div class="catalog-toolbar">
-      <div class="container">
-        <div class="toolbar-top">
-          <div class="search-box">
-            <span class="search-icon" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <circle cx="11" cy="11" r="7"></circle>
-                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-              </svg>
-            </span>
-            <input type="search" id="catalog-search" placeholder="Поиск по оригинальному номеру или модели техники..." autocomplete="off">
-            <button type="button" class="search-clear" id="catalog-search-clear" aria-label="Очистить поиск">×</button>
+    <section class="catalog-layout-section">
+      <div class="container catalog-layout">
+        <aside class="filter-sidebar" aria-label="Фильтр и серии">
+          <div class="sidebar-head">
+            <span class="sidebar-title">Фильтр</span>
+            <button type="button" class="sidebar-reset" id="sidebar-reset-btn">Сбросить</button>
           </div>
-          <div class="toolbar-status">
-            <span class="search-summary" id="catalog-search-summary">Всего позиций: 43</span>
+
+          <div class="sidebar-group">
+            <div class="sidebar-group-label">Поиск по категории</div>
+            <div class="search-box">
+              <span class="search-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <circle cx="11" cy="11" r="7"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+              </span>
+              <input type="search" id="catalog-search" placeholder="Оригинальный номер или модель..." autocomplete="off">
+              <button type="button" class="search-clear" id="catalog-search-clear" aria-label="Очистить поиск">×</button>
+            </div>
+            <div class="sidebar-search-meta" id="catalog-search-summary">Всего позиций: 43</div>
+          </div>
+
+          <div class="sidebar-group">
+            <div class="sidebar-group-label">Серии (4)</div>
+            <div class="series-filter-list" role="tablist" aria-label="Серии категории">
+              
+            <a href="#single-grouser" class="series-filter-item active">
+              <span>Башмаки с одним грунтозацепом (одногребневые)</span>
+              <span class="series-filter-badge">19</span>
+            </a>
+            <a href="#triple-grouser" class="series-filter-item">
+              <span>Башмаки с тремя грунтозацепами</span>
+              <span class="series-filter-badge">15</span>
+            </a>
+            <a href="#double-grouser" class="series-filter-item">
+              <span>Башмаки с двумя грунтозацепами</span>
+              <span class="series-filter-badge">1</span>
+            </a>
+            <a href="#weld-on-grouser-bars" class="series-filter-item">
+              <span>Приварные грунтозацепы (ремонтный профиль)</span>
+              <span class="series-filter-badge">8</span>
+            </a>
+            </div>
+          </div>
+
+          <a href="../kontakty/" class="btn btn-cta sidebar-cta">Запросить цену</a>
+        </aside>
+
+        <div class="catalog-main">
+          <div class="catalog-main-bar">
+            <span class="catalog-main-status" id="catalog-main-status">Всего позиций: 43</span>
             <div class="carousel-controls">
               <button type="button" class="carousel-btn" data-carousel-prev aria-label="Предыдущая серия" disabled>←</button>
               <span class="carousel-indicator" id="carousel-indicator">1 / 4</span>
               <button type="button" class="carousel-btn" data-carousel-next aria-label="Следующая серия">→</button>
             </div>
           </div>
-        </div>
-        <div class="series-pills" role="tablist" aria-label="Серии категории">
-          
-          <a href="#single-grouser" class="series-pill active">
-            <span>Башмаки с одним грунтозацепом (одногребневые)</span>
-            <span class="series-pill-badge">19</span>
-          </a>
-          <a href="#triple-grouser" class="series-pill">
-            <span>Башмаки с тремя грунтозацепами</span>
-            <span class="series-pill-badge">15</span>
-          </a>
-          <a href="#double-grouser" class="series-pill">
-            <span>Башмаки с двумя грунтозацепами</span>
-            <span class="series-pill-badge">1</span>
-          </a>
-          <a href="#weld-on-grouser-bars" class="series-pill">
-            <span>Приварные грунтозацепы (ремонтный профиль)</span>
-            <span class="series-pill-badge">8</span>
-          </a>
-        </div>
-      </div>
-    </div>
 
-    <section class="carousel-section">
-      <div class="container">
-        <div class="series-carousel" id="series-carousel">
-          
+          <div class="series-carousel" id="series-carousel">
+            
         <section class="series-slide" id="single-grouser" aria-label="Башмаки с одним грунтозацепом (одногребневые)">
           <div class="series-panel">
             <div class="series-panel-header">
@@ -178,9 +155,7 @@
               <div class="series-header-info">
                 <div class="series-kicker">Серия 1 из 4</div>
                 <h2>Башмаки с одним грунтозацепом (одногребневые)</h2>
-                <div class="series-header-meta">
-                  <span>Позиций в серии: <strong>19</strong></span>
-                </div>
+                <div class="series-header-meta">Позиций в серии: <strong>19</strong></div>
               </div>
               <div class="series-header-actions">
                 <a href="../kontakty/" class="btn btn-cta btn-sm">Запросить цену</a>
@@ -189,25 +164,13 @@
             <div class="table-scroll">
               <table class="product-table">
                 <thead>
-                  
-                  <tr>
-                    <th>Оригинальный номер</th>
-                    <th>Применение</th>
-                    <th>Характеристики</th>
-                  </tr>
+                  <tr><th>Оригинальный номер</th><th>Применение</th><th>Характеристики</th></tr>
                 </thead>
                 <tbody>
-                  <tr data-search="6Y6285 / 6Y6391 CAT D6H/D6R/D6T SHOE WIDTH: 510 mm | PITCH: 203 mm"><td class="cell-oem">6Y6285 / 6Y6391</td><td>CAT D6H/D6R/D6T</td><td class="cell-spec">SHOE WIDTH: 510 mm | PITCH: 203 mm</td></tr><tr data-search="6Y6389 CAT D6R SHOE WIDTH: 560 mm | PITCH: 203 mm"><td class="cell-oem">6Y6389</td><td>CAT D6R</td><td class="cell-spec">SHOE WIDTH: 560 mm | PITCH: 203 mm</td></tr><tr data-search="6Y6287 CAT D6H/D6R SHOE WIDTH: 610 mm | PITCH: 203 mm"><td class="cell-oem">6Y6287</td><td>CAT D6H/D6R</td><td class="cell-spec">SHOE WIDTH: 610 mm | PITCH: 203 mm</td></tr><tr data-search="138-5774 CAT D6 LGP SHOE WIDTH: 760 mm | PITCH: 203 mm"><td class="cell-oem">138-5774</td><td>CAT D6 LGP</td><td class="cell-spec">SHOE WIDTH: 760 mm | PITCH: 203 mm</td></tr><tr data-search="1P9808 / 7M0730 CAT D7G SHOE WIDTH: 560 mm | PITCH: 216 mm"><td class="cell-oem">1P9808 / 7M0730</td><td>CAT D7G</td><td class="cell-spec">SHOE WIDTH: 560 mm | PITCH: 216 mm</td></tr><tr data-search="1P9809 CAT D7G (3/4&quot; bolt; D7R 7T3940 uses 7/8&quot; bolt — different hole size) SHOE WIDTH: 610 mm | PITCH: 216 mm"><td class="cell-oem">1P9809</td><td>CAT D7G (3/4&quot; bolt; D7R 7T3940 uses 7/8&quot; bolt — different hole size)</td><td class="cell-spec">SHOE WIDTH: 610 mm | PITCH: 216 mm</td></tr><tr data-search="115-6315 CAT D7 LGP SHOE WIDTH: 915 mm | PITCH: 216 mm"><td class="cell-oem">115-6315</td><td>CAT D7 LGP</td><td class="cell-spec">SHOE WIDTH: 915 mm | PITCH: 216 mm</td></tr><tr data-search="7G6448 / 7T2390 CAT D8R/D8T (216 mm pitch chain) SHOE WIDTH: 560 mm | PITCH: 216 mm"><td class="cell-oem">7G6448 / 7T2390</td><td>CAT D8R/D8T (216 mm pitch chain)</td><td class="cell-spec">SHOE WIDTH: 560 mm | PITCH: 216 mm</td></tr><tr data-search="7T2294 CAT D9N/D9R/D9T SHOE WIDTH: 610 mm | PITCH: 240 mm"><td class="cell-oem">7T2294</td><td>CAT D9N/D9R/D9T</td><td class="cell-spec">SHOE WIDTH: 610 mm | PITCH: 240 mm</td></tr><tr data-search="7T0724 CAT D10N/D10R/D10T SHOE WIDTH: 610 mm | PITCH: 260 mm"><td class="cell-oem">7T0724</td><td>CAT D10N/D10R/D10T</td><td class="cell-spec">SHOE WIDTH: 610 mm | PITCH: 260 mm</td></tr><tr data-search="14X-32-11110 Komatsu D60/D65 SHOE WIDTH: 510 mm | PITCH: 203 mm"><td class="cell-oem">14X-32-11110</td><td>Komatsu D60/D65</td><td class="cell-spec">SHOE WIDTH: 510 mm | PITCH: 203 mm</td></tr><tr data-search="14X-32-11360 Komatsu D60/D65/SD16 SHOE WIDTH: 560 mm | PITCH: 203 mm"><td class="cell-oem">14X-32-11360</td><td>Komatsu D60/D65/SD16</td><td class="cell-spec">SHOE WIDTH: 560 mm | PITCH: 203 mm</td></tr><tr data-search="14X-32-11370 Komatsu D65 SHOE WIDTH: 610 mm | PITCH: 203 mm"><td class="cell-oem">14X-32-11370</td><td>Komatsu D65</td><td class="cell-spec">SHOE WIDTH: 610 mm | PITCH: 203 mm</td></tr><tr data-search="154-32-11112 / 11113 Komatsu D80/D85 SHOE WIDTH: 560 mm | PITCH: 216 mm"><td class="cell-oem">154-32-11112 / 11113</td><td>Komatsu D80/D85</td><td class="cell-spec">SHOE WIDTH: 560 mm | PITCH: 216 mm</td></tr><tr data-search="154-32-11315 Komatsu D85 SHOE WIDTH: 610 mm | PITCH: 216 mm"><td class="cell-oem">154-32-11315</td><td>Komatsu D85</td><td class="cell-spec">SHOE WIDTH: 610 mm | PITCH: 216 mm</td></tr><tr data-search="154-32-71440 / 71441 Komatsu D85PX-18 (PLUS / std — confirm chain pitch &amp; bolt pattern on RFQ) SHOE WIDTH: 915 mm | PITCH: Confirm on RFQ"><td class="cell-oem">154-32-71440 / 71441</td><td>Komatsu D85PX-18 (PLUS / std — confirm chain pitch &amp; bolt pattern on RFQ)</td><td class="cell-spec">SHOE WIDTH: 915 mm | PITCH: Confirm on RFQ</td></tr><tr data-search="175-32-31313 Komatsu D135/D155 SHOE WIDTH: 560 mm | PITCH: 228 mm"><td class="cell-oem">175-32-31313</td><td>Komatsu D135/D155</td><td class="cell-spec">SHOE WIDTH: 560 mm | PITCH: 228 mm</td></tr><tr data-search="175-32-11112 / 31410 Komatsu D155 SHOE WIDTH: 610 mm | PITCH: 228 mm"><td class="cell-oem">175-32-11112 / 31410</td><td>Komatsu D155</td><td class="cell-spec">SHOE WIDTH: 610 mm | PITCH: 228 mm</td></tr><tr data-search="175-32-11131 Komatsu D155AX-8 SHOE WIDTH: 710 mm | PITCH: 228 mm"><td class="cell-oem">175-32-11131</td><td>Komatsu D155AX-8</td><td class="cell-spec">SHOE WIDTH: 710 mm | PITCH: 228 mm</td></tr>
+                  <tr data-search="6Y6285 / 6Y6391 CAT D6H/D6R/D6T Ширина башмака: 510 мм · Шаг: 203 мм"><td class="cell-oem">6Y6285 / 6Y6391</td><td>CAT D6H/D6R/D6T</td><td class="cell-spec">Ширина башмака: 510 мм · Шаг: 203 мм</td></tr><tr data-search="6Y6389 CAT D6R Ширина башмака: 560 мм · Шаг: 203 мм"><td class="cell-oem">6Y6389</td><td>CAT D6R</td><td class="cell-spec">Ширина башмака: 560 мм · Шаг: 203 мм</td></tr><tr data-search="6Y6287 CAT D6H/D6R Ширина башмака: 610 мм · Шаг: 203 мм"><td class="cell-oem">6Y6287</td><td>CAT D6H/D6R</td><td class="cell-spec">Ширина башмака: 610 мм · Шаг: 203 мм</td></tr><tr data-search="138-5774 CAT D6 LGP Ширина башмака: 760 мм · Шаг: 203 мм"><td class="cell-oem">138-5774</td><td>CAT D6 LGP</td><td class="cell-spec">Ширина башмака: 760 мм · Шаг: 203 мм</td></tr><tr data-search="1P9808 / 7M0730 CAT D7G Ширина башмака: 560 мм · Шаг: 216 мм"><td class="cell-oem">1P9808 / 7M0730</td><td>CAT D7G</td><td class="cell-spec">Ширина башмака: 560 мм · Шаг: 216 мм</td></tr><tr data-search="1P9809 CAT D7G (3/4&quot; bolt; D7R 7T3940 uses 7/8&quot; bolt — different hole size) Ширина башмака: 610 мм · Шаг: 216 мм"><td class="cell-oem">1P9809</td><td>CAT D7G (3/4&quot; bolt; D7R 7T3940 uses 7/8&quot; bolt — different hole size)</td><td class="cell-spec">Ширина башмака: 610 мм · Шаг: 216 мм</td></tr><tr data-search="115-6315 CAT D7 LGP Ширина башмака: 915 мм · Шаг: 216 мм"><td class="cell-oem">115-6315</td><td>CAT D7 LGP</td><td class="cell-spec">Ширина башмака: 915 мм · Шаг: 216 мм</td></tr><tr data-search="7G6448 / 7T2390 CAT D8R/D8T (216 mm pitch chain) Ширина башмака: 560 мм · Шаг: 216 мм"><td class="cell-oem">7G6448 / 7T2390</td><td>CAT D8R/D8T (216 mm pitch chain)</td><td class="cell-spec">Ширина башмака: 560 мм · Шаг: 216 мм</td></tr><tr data-search="7T2294 CAT D9N/D9R/D9T Ширина башмака: 610 мм · Шаг: 240 мм"><td class="cell-oem">7T2294</td><td>CAT D9N/D9R/D9T</td><td class="cell-spec">Ширина башмака: 610 мм · Шаг: 240 мм</td></tr><tr data-search="7T0724 CAT D10N/D10R/D10T Ширина башмака: 610 мм · Шаг: 260 мм"><td class="cell-oem">7T0724</td><td>CAT D10N/D10R/D10T</td><td class="cell-spec">Ширина башмака: 610 мм · Шаг: 260 мм</td></tr><tr data-search="14X-32-11110 Komatsu D60/D65 Ширина башмака: 510 мм · Шаг: 203 мм"><td class="cell-oem">14X-32-11110</td><td>Komatsu D60/D65</td><td class="cell-spec">Ширина башмака: 510 мм · Шаг: 203 мм</td></tr><tr data-search="14X-32-11360 Komatsu D60/D65/SD16 Ширина башмака: 560 мм · Шаг: 203 мм"><td class="cell-oem">14X-32-11360</td><td>Komatsu D60/D65/SD16</td><td class="cell-spec">Ширина башмака: 560 мм · Шаг: 203 мм</td></tr><tr data-search="14X-32-11370 Komatsu D65 Ширина башмака: 610 мм · Шаг: 203 мм"><td class="cell-oem">14X-32-11370</td><td>Komatsu D65</td><td class="cell-spec">Ширина башмака: 610 мм · Шаг: 203 мм</td></tr><tr data-search="154-32-11112 / 11113 Komatsu D80/D85 Ширина башмака: 560 мм · Шаг: 216 мм"><td class="cell-oem">154-32-11112 / 11113</td><td>Komatsu D80/D85</td><td class="cell-spec">Ширина башмака: 560 мм · Шаг: 216 мм</td></tr><tr data-search="154-32-11315 Komatsu D85 Ширина башмака: 610 мм · Шаг: 216 мм"><td class="cell-oem">154-32-11315</td><td>Komatsu D85</td><td class="cell-spec">Ширина башмака: 610 мм · Шаг: 216 мм</td></tr><tr data-search="154-32-71440 / 71441 Komatsu D85PX-18 (PLUS / std — confirm chain pitch &amp; bolt pattern on RFQ) Ширина башмака: 915 мм · Шаг: Confirm on RFQ"><td class="cell-oem">154-32-71440 / 71441</td><td>Komatsu D85PX-18 (PLUS / std — confirm chain pitch &amp; bolt pattern on RFQ)</td><td class="cell-spec">Ширина башмака: 915 мм · Шаг: Confirm on RFQ</td></tr><tr data-search="175-32-31313 Komatsu D135/D155 Ширина башмака: 560 мм · Шаг: 228 мм"><td class="cell-oem">175-32-31313</td><td>Komatsu D135/D155</td><td class="cell-spec">Ширина башмака: 560 мм · Шаг: 228 мм</td></tr><tr data-search="175-32-11112 / 31410 Komatsu D155 Ширина башмака: 610 мм · Шаг: 228 мм"><td class="cell-oem">175-32-11112 / 31410</td><td>Komatsu D155</td><td class="cell-spec">Ширина башмака: 610 мм · Шаг: 228 мм</td></tr><tr data-search="175-32-11131 Komatsu D155AX-8 Ширина башмака: 710 мм · Шаг: 228 мм"><td class="cell-oem">175-32-11131</td><td>Komatsu D155AX-8</td><td class="cell-spec">Ширина башмака: 710 мм · Шаг: 228 мм</td></tr>
                 </tbody>
               </table>
-              <div class="empty-state">В этой серии нет позиций по вашему запросу. Попробуйте переключить серию или очистить поиск.</div>
-            </div>
-            <div class="swipe-hint">
-              <span>Листайте серии стрелками или свайпом влево/вправо</span>
-              <div class="swipe-hint-nav">
-                <button type="button" class="btn btn-outline btn-sm" data-carousel-prev disabled>← Предыдущая</button>
-                <button type="button" class="btn btn-outline btn-sm" data-carousel-next>Следующая →</button>
-              </div>
+              <div class="empty-state">В этой серии нет позиций по вашему запросу. Выберите другую серию слева или сбросьте поиск.</div>
             </div>
           </div>
         </section>
@@ -220,9 +183,7 @@
               <div class="series-header-info">
                 <div class="series-kicker">Серия 2 из 4</div>
                 <h2>Башмаки с тремя грунтозацепами</h2>
-                <div class="series-header-meta">
-                  <span>Позиций в серии: <strong>15</strong></span>
-                </div>
+                <div class="series-header-meta">Позиций в серии: <strong>15</strong></div>
               </div>
               <div class="series-header-actions">
                 <a href="../kontakty/" class="btn btn-cta btn-sm">Запросить цену</a>
@@ -231,25 +192,13 @@
             <div class="table-scroll">
               <table class="product-table">
                 <thead>
-                  
-                  <tr>
-                    <th>Оригинальный номер</th>
-                    <th>Применение</th>
-                    <th>Характеристики</th>
-                  </tr>
+                  <tr><th>Оригинальный номер</th><th>Применение</th><th>Характеристики</th></tr>
                 </thead>
                 <tbody>
-                  <tr data-search="20Y-32-11111 Komatsu PC200-5/6/7 SHOE WIDTH: 600 mm | PITCH: 190 mm"><td class="cell-oem">20Y-32-11111</td><td>Komatsu PC200-5/6/7</td><td class="cell-spec">SHOE WIDTH: 600 mm | PITCH: 190 mm</td></tr><tr data-search="20Y-32-11311 Komatsu PC200 SHOE WIDTH: 700 mm | PITCH: 190 mm"><td class="cell-oem">20Y-32-11311</td><td>Komatsu PC200</td><td class="cell-spec">SHOE WIDTH: 700 mm | PITCH: 190 mm</td></tr><tr data-search="20Y-32-11320 Komatsu PC200 SHOE WIDTH: 800 mm | PITCH: 190 mm"><td class="cell-oem">20Y-32-11320</td><td>Komatsu PC200</td><td class="cell-spec">SHOE WIDTH: 800 mm | PITCH: 190 mm</td></tr><tr data-search="207-32-51110 Komatsu PC300-5 (203 mm pitch chain) SHOE WIDTH: 600 mm | PITCH: 203 mm"><td class="cell-oem">207-32-51110</td><td>Komatsu PC300-5 (203 mm pitch chain)</td><td class="cell-spec">SHOE WIDTH: 600 mm | PITCH: 203 mm</td></tr><tr data-search="207-32-51310 Komatsu PC300-5 (203 mm pitch chain) SHOE WIDTH: 700 mm | PITCH: 203 mm"><td class="cell-oem">207-32-51310</td><td>Komatsu PC300-5 (203 mm pitch chain)</td><td class="cell-spec">SHOE WIDTH: 700 mm | PITCH: 203 mm</td></tr><tr data-search="207-32-51330 Komatsu PC300-5 (203 mm pitch chain) SHOE WIDTH: 800 mm | PITCH: 203 mm"><td class="cell-oem">207-32-51330</td><td>Komatsu PC300-5 (203 mm pitch chain)</td><td class="cell-spec">SHOE WIDTH: 800 mm | PITCH: 203 mm</td></tr><tr data-search="207-32-61110 Komatsu PC300-6/7 (216 mm pitch chain) SHOE WIDTH: 600 mm | PITCH: 216 mm"><td class="cell-oem">207-32-61110</td><td>Komatsu PC300-6/7 (216 mm pitch chain)</td><td class="cell-spec">SHOE WIDTH: 600 mm | PITCH: 216 mm</td></tr><tr data-search="208-32-61110 Komatsu PC400-6/7 SHOE WIDTH: 600 mm | PITCH: 228.6 mm"><td class="cell-oem">208-32-61110</td><td>Komatsu PC400-6/7</td><td class="cell-spec">SHOE WIDTH: 600 mm | PITCH: 228.6 mm</td></tr><tr data-search="208-32-61310 Komatsu PC400-6/7 SHOE WIDTH: 700 mm | PITCH: 228.6 mm"><td class="cell-oem">208-32-61310</td><td>Komatsu PC400-6/7</td><td class="cell-spec">SHOE WIDTH: 700 mm | PITCH: 228.6 mm</td></tr><tr data-search="208-32-61320 Komatsu PC400-6/7 SHOE WIDTH: 800 mm | PITCH: 228.6 mm"><td class="cell-oem">208-32-61320</td><td>Komatsu PC400-6/7</td><td class="cell-spec">SHOE WIDTH: 800 mm | PITCH: 228.6 mm</td></tr><tr data-search="9W9350 CAT 320/E320 SHOE WIDTH: 600 mm | PITCH: 190 mm"><td class="cell-oem">9W9350</td><td>CAT 320/E320</td><td class="cell-spec">SHOE WIDTH: 600 mm | PITCH: 190 mm</td></tr><tr data-search="1210135 CAT 320 SHOE WIDTH: 700 mm | PITCH: 190 mm"><td class="cell-oem">1210135</td><td>CAT 320</td><td class="cell-spec">SHOE WIDTH: 700 mm | PITCH: 190 mm</td></tr><tr data-search="9W9351 CAT 320 SHOE WIDTH: 800 mm | PITCH: 190 mm"><td class="cell-oem">9W9351</td><td>CAT 320</td><td class="cell-spec">SHOE WIDTH: 800 mm | PITCH: 190 mm</td></tr><tr data-search="6Y2757 CAT 330/E330 SHOE WIDTH: 600 mm | PITCH: 216 mm"><td class="cell-oem">6Y2757</td><td>CAT 330/E330</td><td class="cell-spec">SHOE WIDTH: 600 mm | PITCH: 216 mm</td></tr><tr data-search="126-5067 CAT 330 (Ø23 mm bolt hole · M22 bolt) SHOE WIDTH: 750 mm | PITCH: 216 mm"><td class="cell-oem">126-5067</td><td>CAT 330 (Ø23 mm bolt hole · M22 bolt)</td><td class="cell-spec">SHOE WIDTH: 750 mm | PITCH: 216 mm</td></tr>
+                  <tr data-search="20Y-32-11111 Komatsu PC200-5/6/7 Ширина башмака: 600 мм · Шаг: 190 мм"><td class="cell-oem">20Y-32-11111</td><td>Komatsu PC200-5/6/7</td><td class="cell-spec">Ширина башмака: 600 мм · Шаг: 190 мм</td></tr><tr data-search="20Y-32-11311 Komatsu PC200 Ширина башмака: 700 мм · Шаг: 190 мм"><td class="cell-oem">20Y-32-11311</td><td>Komatsu PC200</td><td class="cell-spec">Ширина башмака: 700 мм · Шаг: 190 мм</td></tr><tr data-search="20Y-32-11320 Komatsu PC200 Ширина башмака: 800 мм · Шаг: 190 мм"><td class="cell-oem">20Y-32-11320</td><td>Komatsu PC200</td><td class="cell-spec">Ширина башмака: 800 мм · Шаг: 190 мм</td></tr><tr data-search="207-32-51110 Komatsu PC300-5 (203 mm pitch chain) Ширина башмака: 600 мм · Шаг: 203 мм"><td class="cell-oem">207-32-51110</td><td>Komatsu PC300-5 (203 mm pitch chain)</td><td class="cell-spec">Ширина башмака: 600 мм · Шаг: 203 мм</td></tr><tr data-search="207-32-51310 Komatsu PC300-5 (203 mm pitch chain) Ширина башмака: 700 мм · Шаг: 203 мм"><td class="cell-oem">207-32-51310</td><td>Komatsu PC300-5 (203 mm pitch chain)</td><td class="cell-spec">Ширина башмака: 700 мм · Шаг: 203 мм</td></tr><tr data-search="207-32-51330 Komatsu PC300-5 (203 mm pitch chain) Ширина башмака: 800 мм · Шаг: 203 мм"><td class="cell-oem">207-32-51330</td><td>Komatsu PC300-5 (203 mm pitch chain)</td><td class="cell-spec">Ширина башмака: 800 мм · Шаг: 203 мм</td></tr><tr data-search="207-32-61110 Komatsu PC300-6/7 (216 mm pitch chain) Ширина башмака: 600 мм · Шаг: 216 мм"><td class="cell-oem">207-32-61110</td><td>Komatsu PC300-6/7 (216 mm pitch chain)</td><td class="cell-spec">Ширина башмака: 600 мм · Шаг: 216 мм</td></tr><tr data-search="208-32-61110 Komatsu PC400-6/7 Ширина башмака: 600 мм · Шаг: 228.6 мм"><td class="cell-oem">208-32-61110</td><td>Komatsu PC400-6/7</td><td class="cell-spec">Ширина башмака: 600 мм · Шаг: 228.6 мм</td></tr><tr data-search="208-32-61310 Komatsu PC400-6/7 Ширина башмака: 700 мм · Шаг: 228.6 мм"><td class="cell-oem">208-32-61310</td><td>Komatsu PC400-6/7</td><td class="cell-spec">Ширина башмака: 700 мм · Шаг: 228.6 мм</td></tr><tr data-search="208-32-61320 Komatsu PC400-6/7 Ширина башмака: 800 мм · Шаг: 228.6 мм"><td class="cell-oem">208-32-61320</td><td>Komatsu PC400-6/7</td><td class="cell-spec">Ширина башмака: 800 мм · Шаг: 228.6 мм</td></tr><tr data-search="9W9350 CAT 320/E320 Ширина башмака: 600 мм · Шаг: 190 мм"><td class="cell-oem">9W9350</td><td>CAT 320/E320</td><td class="cell-spec">Ширина башмака: 600 мм · Шаг: 190 мм</td></tr><tr data-search="1210135 CAT 320 Ширина башмака: 700 мм · Шаг: 190 мм"><td class="cell-oem">1210135</td><td>CAT 320</td><td class="cell-spec">Ширина башмака: 700 мм · Шаг: 190 мм</td></tr><tr data-search="9W9351 CAT 320 Ширина башмака: 800 мм · Шаг: 190 мм"><td class="cell-oem">9W9351</td><td>CAT 320</td><td class="cell-spec">Ширина башмака: 800 мм · Шаг: 190 мм</td></tr><tr data-search="6Y2757 CAT 330/E330 Ширина башмака: 600 мм · Шаг: 216 мм"><td class="cell-oem">6Y2757</td><td>CAT 330/E330</td><td class="cell-spec">Ширина башмака: 600 мм · Шаг: 216 мм</td></tr><tr data-search="126-5067 CAT 330 (Ø23 mm bolt hole · M22 bolt) Ширина башмака: 750 мм · Шаг: 216 мм"><td class="cell-oem">126-5067</td><td>CAT 330 (Ø23 mm bolt hole · M22 bolt)</td><td class="cell-spec">Ширина башмака: 750 мм · Шаг: 216 мм</td></tr>
                 </tbody>
               </table>
-              <div class="empty-state">В этой серии нет позиций по вашему запросу. Попробуйте переключить серию или очистить поиск.</div>
-            </div>
-            <div class="swipe-hint">
-              <span>Листайте серии стрелками или свайпом влево/вправо</span>
-              <div class="swipe-hint-nav">
-                <button type="button" class="btn btn-outline btn-sm" data-carousel-prev>← Предыдущая</button>
-                <button type="button" class="btn btn-outline btn-sm" data-carousel-next>Следующая →</button>
-              </div>
+              <div class="empty-state">В этой серии нет позиций по вашему запросу. Выберите другую серию слева или сбросьте поиск.</div>
             </div>
           </div>
         </section>
@@ -262,9 +211,7 @@
               <div class="series-header-info">
                 <div class="series-kicker">Серия 3 из 4</div>
                 <h2>Башмаки с двумя грунтозацепами</h2>
-                <div class="series-header-meta">
-                  <span>Позиций в серии: <strong>1</strong></span>
-                </div>
+                <div class="series-header-meta">Позиций в серии: <strong>1</strong></div>
               </div>
               <div class="series-header-actions">
                 <a href="../kontakty/" class="btn btn-cta btn-sm">Запросить цену</a>
@@ -273,25 +220,13 @@
             <div class="table-scroll">
               <table class="product-table">
                 <thead>
-                  
-                  <tr>
-                    <th>Оригинальный номер</th>
-                    <th>Применение</th>
-                    <th>Характеристики</th>
-                  </tr>
+                  <tr><th>Оригинальный номер</th><th>Применение</th><th>Характеристики</th></tr>
                 </thead>
                 <tbody>
-                  <tr data-search="1060615 CAT 320 · Heavy Rock / Hard Ground SHOE WIDTH: 600 mm | PITCH: 190 mm"><td class="cell-oem">1060615</td><td>CAT 320 · Heavy Rock / Hard Ground</td><td class="cell-spec">SHOE WIDTH: 600 mm | PITCH: 190 mm</td></tr>
+                  <tr data-search="1060615 CAT 320 · Heavy Rock / Hard Ground Ширина башмака: 600 мм · Шаг: 190 мм"><td class="cell-oem">1060615</td><td>CAT 320 · Heavy Rock / Hard Ground</td><td class="cell-spec">Ширина башмака: 600 мм · Шаг: 190 мм</td></tr>
                 </tbody>
               </table>
-              <div class="empty-state">В этой серии нет позиций по вашему запросу. Попробуйте переключить серию или очистить поиск.</div>
-            </div>
-            <div class="swipe-hint">
-              <span>Листайте серии стрелками или свайпом влево/вправо</span>
-              <div class="swipe-hint-nav">
-                <button type="button" class="btn btn-outline btn-sm" data-carousel-prev>← Предыдущая</button>
-                <button type="button" class="btn btn-outline btn-sm" data-carousel-next>Следующая →</button>
-              </div>
+              <div class="empty-state">В этой серии нет позиций по вашему запросу. Выберите другую серию слева или сбросьте поиск.</div>
             </div>
           </div>
         </section>
@@ -304,9 +239,7 @@
               <div class="series-header-info">
                 <div class="series-kicker">Серия 4 из 4</div>
                 <h2>Приварные грунтозацепы (ремонтный профиль)</h2>
-                <div class="series-header-meta">
-                  <span>Позиций в серии: <strong>8</strong></span>
-                </div>
+                <div class="series-header-meta">Позиций в серии: <strong>8</strong></div>
               </div>
               <div class="series-header-actions">
                 <a href="../kontakty/" class="btn btn-cta btn-sm">Запросить цену</a>
@@ -315,32 +248,39 @@
             <div class="table-scroll">
               <table class="product-table">
                 <thead>
-                  
-                  <tr>
-                    <th>Оригинальный номер</th>
-                    <th>Применение</th>
-                    <th>Характеристики</th>
-                  </tr>
+                  <tr><th>Оригинальный номер</th><th>Характеристики</th></tr>
                 </thead>
                 <tbody>
-                  <tr data-search="Profile A Top Width A: 3/8&quot; | Total Height B: 1-3/8&quot; | Upper C: 1-1/8&quot; | Bevel D: 1/4&quot; | Base E: 1/4&quot; | Max Width F: 5/8&quot; | Weight (kg/ft): 1.09"><td class="cell-oem">Profile A</td><td>—</td><td class="cell-spec">Top Width A: 3/8&quot; | Total Height B: 1-3/8&quot; | Upper C: 1-1/8&quot; | Bevel D: 1/4&quot; | Base E: 1/4&quot; | Max Width F: 5/8&quot; | Weight (kg/ft): 1.09</td></tr><tr data-search="Profile C Top Width A: 9/16&quot; | Total Height B: 1-1/2&quot; | Upper C: 1-1/8&quot; | Bevel D: 3/8&quot; | Base E: 3/8&quot; | Max Width F: 7/8&quot; | Weight (kg/ft): 1.73"><td class="cell-oem">Profile C</td><td>—</td><td class="cell-spec">Top Width A: 9/16&quot; | Total Height B: 1-1/2&quot; | Upper C: 1-1/8&quot; | Bevel D: 3/8&quot; | Base E: 3/8&quot; | Max Width F: 7/8&quot; | Weight (kg/ft): 1.73</td></tr><tr data-search="Profile E Top Width A: 3/8&quot; | Total Height B: 1-1/2&quot; | Upper C: 1-1/4&quot; | Bevel D: 1/4&quot; | Base E: 5/16&quot; | Max Width F: 3/4&quot; | Weight (kg/ft): 1.32"><td class="cell-oem">Profile E</td><td>—</td><td class="cell-spec">Top Width A: 3/8&quot; | Total Height B: 1-1/2&quot; | Upper C: 1-1/4&quot; | Bevel D: 1/4&quot; | Base E: 5/16&quot; | Max Width F: 3/4&quot; | Weight (kg/ft): 1.32</td></tr><tr data-search="Profile G Top Width A: 9/16&quot; | Total Height B: 1-3/4&quot; | Upper C: 1-3/8&quot; | Bevel D: 3/8&quot; | Base E: 3/8&quot; | Max Width F: 1&quot; | Weight (kg/ft): 2.14"><td class="cell-oem">Profile G</td><td>—</td><td class="cell-spec">Top Width A: 9/16&quot; | Total Height B: 1-3/4&quot; | Upper C: 1-3/8&quot; | Bevel D: 3/8&quot; | Base E: 3/8&quot; | Max Width F: 1&quot; | Weight (kg/ft): 2.14</td></tr><tr data-search="Profile H Top Width A: 5/8&quot; | Total Height B: 2-1/16&quot; | Upper C: 1-5/8&quot; | Bevel D: 7/16&quot; | Base E: 3/8&quot; | Max Width F: 1&quot; | Weight (kg/ft): 2.54"><td class="cell-oem">Profile H</td><td>—</td><td class="cell-spec">Top Width A: 5/8&quot; | Total Height B: 2-1/16&quot; | Upper C: 1-5/8&quot; | Bevel D: 7/16&quot; | Base E: 3/8&quot; | Max Width F: 1&quot; | Weight (kg/ft): 2.54</td></tr><tr data-search="Profile J Top Width A: 3/4&quot; | Total Height B: 2-3/8&quot; | Upper C: 1-15/16&quot; | Bevel D: 7/16&quot; | Base E: 3/8&quot; | Max Width F: 1-1/8&quot; | Weight (kg/ft): 3.36"><td class="cell-oem">Profile J</td><td>—</td><td class="cell-spec">Top Width A: 3/4&quot; | Total Height B: 2-3/8&quot; | Upper C: 1-15/16&quot; | Bevel D: 7/16&quot; | Base E: 3/8&quot; | Max Width F: 1-1/8&quot; | Weight (kg/ft): 3.36</td></tr><tr data-search="Profile K Top Width A: 9/16&quot; | Total Height B: 1-1/4&quot; | Upper C: 7/8&quot; | Bevel D: 3/8&quot; | Base E: 3/8&quot; | Max Width F: 3/4&quot; | Weight (kg/ft): 1.22"><td class="cell-oem">Profile K</td><td>—</td><td class="cell-spec">Top Width A: 9/16&quot; | Total Height B: 1-1/4&quot; | Upper C: 7/8&quot; | Bevel D: 3/8&quot; | Base E: 3/8&quot; | Max Width F: 3/4&quot; | Weight (kg/ft): 1.22</td></tr><tr data-search="Profile L Top Width A: 7/16&quot; | Total Height B: 1&quot; | Upper C: 3/4&quot; | Bevel D: 1/4&quot; | Base E: 1/4&quot; | Max Width F: 5/8&quot; | Weight (kg/ft): 0.82"><td class="cell-oem">Profile L</td><td>—</td><td class="cell-spec">Top Width A: 7/16&quot; | Total Height B: 1&quot; | Upper C: 3/4&quot; | Bevel D: 1/4&quot; | Base E: 1/4&quot; | Max Width F: 5/8&quot; | Weight (kg/ft): 0.82</td></tr>
+                  <tr data-search="Profile A Верх A: 3/8&quot; · Высота B: 1-3/8&quot; · Верх. часть C: 1-1/8&quot; · Фаска D: 1/4&quot; · Основание E: 1/4&quot; · Макс. ширина F: 5/8&quot; · Масса (кг/фт): 1.09"><td class="cell-oem">Profile A</td><td class="cell-spec">Верх A: 3/8&quot; · Высота B: 1-3/8&quot; · Верх. часть C: 1-1/8&quot; · Фаска D: 1/4&quot; · Основание E: 1/4&quot; · Макс. ширина F: 5/8&quot; · Масса (кг/фт): 1.09</td></tr><tr data-search="Profile C Верх A: 9/16&quot; · Высота B: 1-1/2&quot; · Верх. часть C: 1-1/8&quot; · Фаска D: 3/8&quot; · Основание E: 3/8&quot; · Макс. ширина F: 7/8&quot; · Масса (кг/фт): 1.73"><td class="cell-oem">Profile C</td><td class="cell-spec">Верх A: 9/16&quot; · Высота B: 1-1/2&quot; · Верх. часть C: 1-1/8&quot; · Фаска D: 3/8&quot; · Основание E: 3/8&quot; · Макс. ширина F: 7/8&quot; · Масса (кг/фт): 1.73</td></tr><tr data-search="Profile E Верх A: 3/8&quot; · Высота B: 1-1/2&quot; · Верх. часть C: 1-1/4&quot; · Фаска D: 1/4&quot; · Основание E: 5/16&quot; · Макс. ширина F: 3/4&quot; · Масса (кг/фт): 1.32"><td class="cell-oem">Profile E</td><td class="cell-spec">Верх A: 3/8&quot; · Высота B: 1-1/2&quot; · Верх. часть C: 1-1/4&quot; · Фаска D: 1/4&quot; · Основание E: 5/16&quot; · Макс. ширина F: 3/4&quot; · Масса (кг/фт): 1.32</td></tr><tr data-search="Profile G Верх A: 9/16&quot; · Высота B: 1-3/4&quot; · Верх. часть C: 1-3/8&quot; · Фаска D: 3/8&quot; · Основание E: 3/8&quot; · Макс. ширина F: 1&quot; · Масса (кг/фт): 2.14"><td class="cell-oem">Profile G</td><td class="cell-spec">Верх A: 9/16&quot; · Высота B: 1-3/4&quot; · Верх. часть C: 1-3/8&quot; · Фаска D: 3/8&quot; · Основание E: 3/8&quot; · Макс. ширина F: 1&quot; · Масса (кг/фт): 2.14</td></tr><tr data-search="Profile H Верх A: 5/8&quot; · Высота B: 2-1/16&quot; · Верх. часть C: 1-5/8&quot; · Фаска D: 7/16&quot; · Основание E: 3/8&quot; · Макс. ширина F: 1&quot; · Масса (кг/фт): 2.54"><td class="cell-oem">Profile H</td><td class="cell-spec">Верх A: 5/8&quot; · Высота B: 2-1/16&quot; · Верх. часть C: 1-5/8&quot; · Фаска D: 7/16&quot; · Основание E: 3/8&quot; · Макс. ширина F: 1&quot; · Масса (кг/фт): 2.54</td></tr><tr data-search="Profile J Верх A: 3/4&quot; · Высота B: 2-3/8&quot; · Верх. часть C: 1-15/16&quot; · Фаска D: 7/16&quot; · Основание E: 3/8&quot; · Макс. ширина F: 1-1/8&quot; · Масса (кг/фт): 3.36"><td class="cell-oem">Profile J</td><td class="cell-spec">Верх A: 3/4&quot; · Высота B: 2-3/8&quot; · Верх. часть C: 1-15/16&quot; · Фаска D: 7/16&quot; · Основание E: 3/8&quot; · Макс. ширина F: 1-1/8&quot; · Масса (кг/фт): 3.36</td></tr><tr data-search="Profile K Верх A: 9/16&quot; · Высота B: 1-1/4&quot; · Верх. часть C: 7/8&quot; · Фаска D: 3/8&quot; · Основание E: 3/8&quot; · Макс. ширина F: 3/4&quot; · Масса (кг/фт): 1.22"><td class="cell-oem">Profile K</td><td class="cell-spec">Верх A: 9/16&quot; · Высота B: 1-1/4&quot; · Верх. часть C: 7/8&quot; · Фаска D: 3/8&quot; · Основание E: 3/8&quot; · Макс. ширина F: 3/4&quot; · Масса (кг/фт): 1.22</td></tr><tr data-search="Profile L Верх A: 7/16&quot; · Высота B: 1&quot; · Верх. часть C: 3/4&quot; · Фаска D: 1/4&quot; · Основание E: 1/4&quot; · Макс. ширина F: 5/8&quot; · Масса (кг/фт): 0.82"><td class="cell-oem">Profile L</td><td class="cell-spec">Верх A: 7/16&quot; · Высота B: 1&quot; · Верх. часть C: 3/4&quot; · Фаска D: 1/4&quot; · Основание E: 1/4&quot; · Макс. ширина F: 5/8&quot; · Масса (кг/фт): 0.82</td></tr>
                 </tbody>
               </table>
-              <div class="empty-state">В этой серии нет позиций по вашему запросу. Попробуйте переключить серию или очистить поиск.</div>
-            </div>
-            <div class="swipe-hint">
-              <span>Листайте серии стрелками или свайпом влево/вправо</span>
-              <div class="swipe-hint-nav">
-                <button type="button" class="btn btn-outline btn-sm" data-carousel-prev>← Предыдущая</button>
-                <button type="button" class="btn btn-outline btn-sm" data-carousel-next disabled>Следующая →</button>
-              </div>
+              <div class="empty-state">В этой серии нет позиций по вашему запросу. Выберите другую серию слева или сбросьте поиск.</div>
             </div>
           </div>
         </section>
+          </div>
+
+          <nav class="series-pagination" aria-label="Переключение серий">
+            <button type="button" class="page-btn" data-carousel-prev aria-label="Предыдущая серия" disabled>‹</button>
+            <button type="button" class="page-btn active" data-carousel-page="0" title="Башмаки с одним грунтозацепом (одногребневые)">1</button><button type="button" class="page-btn" data-carousel-page="1" title="Башмаки с тремя грунтозацепами">2</button><button type="button" class="page-btn" data-carousel-page="2" title="Башмаки с двумя грунтозацепами">3</button><button type="button" class="page-btn" data-carousel-page="3" title="Приварные грунтозацепы (ремонтный профиль)">4</button>
+            <button type="button" class="page-btn" data-carousel-next aria-label="Следующая серия">›</button>
+          </nav>
+
+          <div class="notice-box">
+            <p>Названия брендов приведены только для определения совместимости.</p><p>Изображения продукции приведены в ознакомительных целях. Цвет и обработка поверхности фактического изделия могут отличаться. Приоритет имеет поставленное изделие.</p>
+          </div>
         </div>
-        <div class="notice-box">
-          <p>Названия брендов приведены только для определения совместимости.</p><p>Изображения продукции приведены в ознакомительных целях. Цвет и обработка поверхности фактического изделия могут отличаться. Приоритет имеет поставленное изделие.</p>
+      </div>
+    </section>
+
+    
+    <section class="cta-band">
+      <div class="container cta-band-inner">
+        <div>
+          <h2>Нужна помощь с подбором детали?</h2>
+          <p>Пришлите оригинальный номер детали, модель машины или фото — подберём позицию и рассчитаем поставку.</p>
         </div>
+        <a href="../kontakty/" class="btn btn-cta">Запросить цену →</a>
       </div>
     </section>
 

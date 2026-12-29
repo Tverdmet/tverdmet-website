@@ -4,7 +4,6 @@
   // =========================================================================
   // 1. Yandex Metrica & Cookie Consent (strictly opt-in; never loads before consent)
   // =========================================================================
-  // Replace null with numeric Yandex Metrica counter ID once domain is live (e.g. 12345678).
   var YM_COUNTER_ID = null;
   var CONSENT_KEY = 'tverdmet_cookie_consent_v1';
   var metricaLoaded = false;
@@ -42,9 +41,7 @@
     var settingsBtns = document.querySelectorAll('[data-open-cookie-settings]');
 
     var saved = null;
-    try {
-      saved = localStorage.getItem(CONSENT_KEY);
-    } catch (e) {}
+    try { saved = localStorage.getItem(CONSENT_KEY); } catch (e) {}
 
     if (saved === 'accepted') {
       loadYandexMetrica();
@@ -101,7 +98,7 @@
   }
 
   // =========================================================================
-  // 3. Normalization helper for search (handles ×, x, Cyrillic х, spaces)
+  // 3. Search normalization helper (handles ×, x, Cyrillic х, spaces)
   // =========================================================================
   function normalizeQuery(str) {
     return (str || '')
@@ -116,7 +113,7 @@
   }
 
   // =========================================================================
-  // 4. Category Page: Horizontal Scroll-Snap Series Carousel + Search + URL Hash
+  // 4. Category Page: Sidebar Series Filter + Scroll-Snap Carousel + Pagination + URL Hash
   // =========================================================================
   function initCategoryCatalog() {
     var carousel = document.getElementById('series-carousel');
@@ -125,19 +122,20 @@
     var slides = Array.prototype.slice.call(carousel.querySelectorAll('.series-slide'));
     if (!slides.length) return;
 
-    var pills = Array.prototype.slice.call(document.querySelectorAll('.series-pill'));
-    var miniCards = Array.prototype.slice.call(document.querySelectorAll('.series-mini-card'));
+    var sidebarItems = Array.prototype.slice.call(document.querySelectorAll('.series-filter-item'));
+    var pageBtns = Array.prototype.slice.call(document.querySelectorAll('[data-carousel-page]'));
     var prevBtns = Array.prototype.slice.call(document.querySelectorAll('[data-carousel-prev]'));
     var nextBtns = Array.prototype.slice.call(document.querySelectorAll('[data-carousel-next]'));
     var indicator = document.getElementById('carousel-indicator');
     var searchInput = document.getElementById('catalog-search');
     var searchClear = document.getElementById('catalog-search-clear');
+    var resetBtn = document.getElementById('sidebar-reset-btn');
     var searchSummary = document.getElementById('catalog-search-summary');
+    var mainStatus = document.getElementById('catalog-main-status');
 
     var activeIndex = 0;
     var totalRowsAll = 0;
 
-    // Pre-index all rows in DOM
     var slideData = slides.map(function (slide) {
       var slug = slide.id;
       var rows = Array.prototype.slice.call(slide.querySelectorAll('tbody tr'));
@@ -174,16 +172,13 @@
       prevBtns.forEach(function (b) { b.disabled = (index === 0); });
       nextBtns.forEach(function (b) { b.disabled = (index === slides.length - 1); });
 
-      pills.forEach(function (pill, idx) {
-        var isActive = idx === index;
-        pill.classList.toggle('active', isActive);
-        if (isActive && pill.scrollIntoView) {
-          pill.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
-        }
+      sidebarItems.forEach(function (item, idx) {
+        item.classList.toggle('active', idx === index);
       });
 
-      miniCards.forEach(function (card, idx) {
-        card.classList.toggle('active', idx === index);
+      pageBtns.forEach(function (btn) {
+        var pIdx = parseInt(btn.getAttribute('data-carousel-page'), 10);
+        btn.classList.toggle('active', pIdx === index);
       });
 
       if (syncHash && activeSlug) {
@@ -210,7 +205,6 @@
       updateUI(index, syncHash !== false);
     }
 
-    // Arrow buttons
     prevBtns.forEach(function (btn) {
       btn.addEventListener('click', function () {
         goToSlide(activeIndex - 1, true, true);
@@ -223,32 +217,20 @@
       });
     });
 
-    // Series pills & overview mini-cards
-    pills.forEach(function (pill, idx) {
-      pill.addEventListener('click', function (e) {
+    sidebarItems.forEach(function (item, idx) {
+      item.addEventListener('click', function (e) {
         e.preventDefault();
         goToSlide(idx, true, true);
       });
     });
 
-    miniCards.forEach(function (card, idx) {
-      card.addEventListener('click', function (e) {
-        e.preventDefault();
-        goToSlide(idx, true, true);
-        var toolbar = document.querySelector('.catalog-toolbar');
-        if (toolbar) {
-          var rect = toolbar.getBoundingClientRect();
-          if (rect.top > 90) {
-            window.scrollTo({
-              top: window.scrollY + rect.top - 70,
-              behavior: 'smooth'
-            });
-          }
-        }
+    pageBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var idx = parseInt(btn.getAttribute('data-carousel-page'), 10);
+        if (!isNaN(idx)) goToSlide(idx, true, true);
       });
     });
 
-    // Sync active slide when user swipes or scrolls horizontally
     var scrollTimer = null;
     carousel.addEventListener('scroll', function () {
       if (scrollTimer) clearTimeout(scrollTimer);
@@ -261,11 +243,9 @@
       }, 80);
     }, { passive: true });
 
-    // Search filtering across all series
     function applySearch(rawVal, autoJump) {
       var qNorm = normalizeQuery(rawVal);
       var qCompact = compactQuery(rawVal);
-      // Do not treat standalone dash as searchable part number
       if (qNorm === '—' || qNorm === '-') {
         qNorm = '';
         qCompact = '';
@@ -307,23 +287,22 @@
           s.emptyEl.classList.toggle('visible', matched === 0);
         }
 
-        var pill = pills[idx];
-        if (pill) {
-          pill.classList.toggle('no-matches', Boolean(qNorm) && matched === 0);
-          var badge = pill.querySelector('.series-pill-badge');
+        var item = sidebarItems[idx];
+        if (item) {
+          item.classList.toggle('no-matches', Boolean(qNorm) && matched === 0);
+          var badge = item.querySelector('.series-filter-badge');
           if (badge) {
             badge.textContent = qNorm ? (matched + '/' + s.total) : String(s.total);
           }
         }
       });
 
-      if (searchSummary) {
-        if (!qNorm) {
-          searchSummary.textContent = 'Всего позиций: ' + totalRowsAll;
-        } else {
-          searchSummary.textContent = 'Найдено: ' + totalMatched + ' из ' + totalRowsAll;
-        }
-      }
+      var summaryText = qNorm
+        ? ('Найдено: ' + totalMatched + ' из ' + totalRowsAll)
+        : ('Всего позиций: ' + totalRowsAll);
+
+      if (searchSummary) searchSummary.textContent = summaryText;
+      if (mainStatus) mainStatus.textContent = summaryText;
 
       if (autoJump && qNorm && slideData[activeIndex].matched === 0 && firstMatchedSlide !== -1) {
         goToSlide(firstMatchedSlide, true, true);
@@ -336,6 +315,12 @@
       });
     }
 
+    function resetAll() {
+      if (searchInput) searchInput.value = '';
+      applySearch('', false);
+      goToSlide(0, true, true);
+    }
+
     if (searchClear && searchInput) {
       searchClear.addEventListener('click', function () {
         searchInput.value = '';
@@ -344,7 +329,10 @@
       });
     }
 
-    // Handle initial hash & ?q= param
+    if (resetBtn) {
+      resetBtn.addEventListener('click', resetAll);
+    }
+
     var initialHash = (window.location.hash || '').replace(/^#/, '');
     if (initialHash) {
       var hashIdx = slideData.findIndex(function (s) { return s.slug === initialHash; });
@@ -364,7 +352,6 @@
       applySearch(initQ, !initialHash);
     }
 
-    // Handle browser back/forward hash changes
     window.addEventListener('hashchange', function () {
       var h = (window.location.hash || '').replace(/^#/, '');
       var idx = slideData.findIndex(function (s) { return s.slug === h; });
@@ -380,6 +367,7 @@
   function initGlobalSearch() {
     var input = document.getElementById('global-search-input');
     var clearBtn = document.getElementById('global-search-clear');
+    var resetBtn = document.getElementById('global-reset-btn');
     var resultsWrap = document.getElementById('global-search-results');
     var resultsMeta = document.getElementById('global-search-meta');
     var resultsList = document.getElementById('global-search-list');
@@ -409,6 +397,14 @@
         .catch(function () {
           loading = false;
         });
+    }
+
+    function escapeHtml(s) {
+      return String(s || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
     }
 
     function render(val) {
@@ -461,14 +457,6 @@
       });
     }
 
-    function escapeHtml(s) {
-      return String(s || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
     input.addEventListener('input', function () {
       render(input.value);
     });
@@ -478,6 +466,13 @@
         input.value = '';
         render('');
         input.focus();
+      });
+    }
+
+    if (resetBtn) {
+      resetBtn.addEventListener('click', function () {
+        input.value = '';
+        render('');
       });
     }
   }

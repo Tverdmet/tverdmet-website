@@ -26,10 +26,6 @@
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
           <span>Telegram @tverdmet</span>
         </a>
-        <span class="top-bar-item top-bar-address">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-          <span>Китай, г. Нинбо, район Иньчжоу, пос. Хэнси</span>
-        </span>
       </div>
       <span class="top-bar-slogan">Твёрдый металл. Держит удар</span>
     </div>
@@ -68,44 +64,93 @@
 
   <main>
 
-    <section class="page-header">
+    <section class="page-banner" style="background-image: url('../assets/images/hero-machinery.jpg');">
       <div class="container">
-        <nav class="breadcrumbs" aria-label="Хлебные крошки">
-          <a href="../">Главная</a>
-          <span>/</span>
-          <span>Продукция</span>
-        </nav>
-        <h1>Каталог продукции</h1>
-        <p class="page-header-lead">
-          6 категорий, 39 серий, 650 позиций в таблицах. Найдите нужную деталь по оригинальному номеру,
-          модели техники или размерам, либо выберите категорию ниже.
-        </p>
+        <div class="page-banner-inner">
+          <h1>Каталог продукции</h1>
+          <p class="page-banner-lead">
+            6 категорий, 39 серий, 650 позиций в таблицах. Найдите деталь по оригинальному номеру,
+            модели техники или размерам, либо перейдите в нужную категорию.
+          </p>
+        </div>
       </div>
     </section>
 
-    <section class="section">
+    <div class="breadcrumb-bar">
       <div class="container">
-        <div class="global-search-panel">
-          <h2>Поиск по всему каталогу</h2>
-          <p>Введите оригинальный номер детали (например, 7D1577), модель техники (например, V210) или размер ножа (например, 240×10×915).</p>
-          <div class="search-box" style="max-width: 100%;">
-            <span class="search-icon" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <circle cx="11" cy="11" r="7"></circle>
-                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-              </svg>
-            </span>
-            <input type="search" id="global-search-input" placeholder="Поиск по номеру, модели техники или размеру..." autocomplete="off">
-            <button type="button" class="search-clear" id="global-search-clear" aria-label="Очистить поиск">×</button>
+        <nav class="breadcrumbs" aria-label="Хлебные крошки">
+          <a href="../">Главная</a>
+          <span>›</span>
+          <span>Продукция</span>
+        </nav>
+      </div>
+    </div>
+
+    <section class="catalog-layout-section">
+      <div class="container catalog-layout">
+        <aside class="filter-sidebar" aria-label="Поиск и категории">
+          <div class="sidebar-head">
+            <span class="sidebar-title">Фильтр и поиск</span>
+            <button type="button" class="sidebar-reset" id="global-reset-btn">Сбросить</button>
           </div>
+          <div class="sidebar-group">
+            <div class="sidebar-group-label">Поиск по каталогу</div>
+            <div class="search-box">
+              <span class="search-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <circle cx="11" cy="11" r="7"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+              </span>
+              <input type="search" id="global-search-input" placeholder="Номер, модель, размер..." autocomplete="off">
+              <button type="button" class="search-clear" id="global-search-clear" aria-label="Очистить поиск">×</button>
+            </div>
+            <div class="sidebar-search-meta">Например: 7D1577, V210, 240×10×915</div>
+          </div>
+          <div class="sidebar-group">
+            <div class="sidebar-group-label">Категории (6)</div>
+            <div class="series-filter-list">
+          <a href="../nozhi-i-rezhushchie-kromki/" class="series-filter-item">
+            <span>Ножи и режущие кромки</span>
+            <span class="series-filter-badge">97</span>
+          </a>
+          <a href="../zashchita-kovsha-ot-iznosa/" class="series-filter-item">
+            <span>Защита ковша от износа</span>
+            <span class="series-filter-badge">39</span>
+          </a>
+          <a href="../tverdosplavnye-reztsy/" class="series-filter-item">
+            <span>Твердосплавные резцы</span>
+            <span class="series-filter-badge">59</span>
+          </a>
+          <a href="../gusenichnye-bashmaki/" class="series-filter-item">
+            <span>Гусеничные башмаки</span>
+            <span class="series-filter-badge">43</span>
+          </a>
+          <a href="../bolty-i-gayki/" class="series-filter-item">
+            <span>Болты и гайки</span>
+            <span class="series-filter-badge">260</span>
+          </a>
+          <a href="../paltsy-i-stopory-koronok/" class="series-filter-item">
+            <span>Пальцы и стопоры коронок</span>
+            <span class="series-filter-badge">152</span>
+          </a>
+            </div>
+          </div>
+          <a href="../kontakty/" class="btn btn-cta sidebar-cta">Запросить цену</a>
+        </aside>
+
+        <div class="catalog-main">
           <div class="global-search-results" id="global-search-results">
             <div class="global-result-meta" id="global-search-meta"></div>
             <ul class="global-result-list" id="global-search-list"></ul>
           </div>
-        </div>
 
-        <div class="category-grid">
-          
+          <div class="catalog-main-bar">
+            <span class="catalog-main-status">Категорий: 6 · Серий: 39 · Позиций: 650</span>
+          </div>
+
+          <div class="category-grid">
+            
         <a href="../nozhi-i-rezhushchie-kromki/" class="category-card">
           <div class="category-card-media">
             <img src="../assets/images/cutting-edges/dozer.webp" alt="Ножи и режущие кромки" width="800" height="800" loading="lazy">
@@ -114,7 +159,7 @@
             <h3 class="category-card-title">Ножи и режущие кромки</h3>
             <p class="category-card-desc">Ножи автогрейдера, отвала бульдозера и ковша погрузчика, бокорезы ковша экскаватора.</p>
             <div class="category-card-footer">
-              <span class="category-card-link">Смотреть →</span>
+              <span class="category-card-link">Подробнее →</span>
               <span class="badge-count">97 поз.</span>
             </div>
           </div>
@@ -128,7 +173,7 @@
             <h3 class="category-card-title">Защита ковша от износа</h3>
             <p class="category-card-desc">Износостойкие планки и кнопки для футеровки ковшей.</p>
             <div class="category-card-footer">
-              <span class="category-card-link">Смотреть →</span>
+              <span class="category-card-link">Подробнее →</span>
               <span class="badge-count">39 поз.</span>
             </div>
           </div>
@@ -142,7 +187,7 @@
             <h3 class="category-card-title">Твердосплавные резцы</h3>
             <p class="category-card-desc">Для дорожных фрез, ресайклеров, очистных и проходческих комбайнов, буровых установок.</p>
             <div class="category-card-footer">
-              <span class="category-card-link">Смотреть →</span>
+              <span class="category-card-link">Подробнее →</span>
               <span class="badge-count">59 поз.</span>
             </div>
           </div>
@@ -156,7 +201,7 @@
             <h3 class="category-card-title">Гусеничные башмаки</h3>
             <p class="category-card-desc">Траки с одним, двумя и тремя грунтозацепами.</p>
             <div class="category-card-footer">
-              <span class="category-card-link">Смотреть →</span>
+              <span class="category-card-link">Подробнее →</span>
               <span class="badge-count">43 поз.</span>
             </div>
           </div>
@@ -170,7 +215,7 @@
             <h3 class="category-card-title">Болты и гайки</h3>
             <p class="category-card-desc">Крепёж для спецтехники и мельниц: лемешные, башмачные и футеровочные болты.</p>
             <div class="category-card-footer">
-              <span class="category-card-link">Смотреть →</span>
+              <span class="category-card-link">Подробнее →</span>
               <span class="badge-count">260 поз.</span>
             </div>
           </div>
@@ -184,17 +229,29 @@
             <h3 class="category-card-title">Пальцы и стопоры коронок</h3>
             <p class="category-card-desc">Стопоры и фиксаторы для коронок Komatsu, CAT, ESCO, Volvo и других систем.</p>
             <div class="category-card-footer">
-              <span class="category-card-link">Смотреть →</span>
+              <span class="category-card-link">Подробнее →</span>
               <span class="badge-count">152 поз.</span>
             </div>
           </div>
         </a>
-        </div>
+          </div>
 
-        <div class="notice-box">
-          <p>Названия брендов приведены только для определения совместимости.</p>
-          <p>Изображения продукции приведены в ознакомительных целях. Цвет и обработка поверхности фактического изделия могут отличаться. Приоритет имеет поставленное изделие.</p>
+          <div class="notice-box">
+            <p>Названия брендов приведены только для определения совместимости.</p>
+            <p>Изображения продукции приведены в ознакомительных целях. Цвет и обработка поверхности фактического изделия могут отличаться. Приоритет имеет поставленное изделие.</p>
+          </div>
         </div>
+      </div>
+    </section>
+
+    
+    <section class="cta-band">
+      <div class="container cta-band-inner">
+        <div>
+          <h2>Нужна помощь с подбором детали?</h2>
+          <p>Пришлите оригинальный номер детали, модель машины или фото — подберём позицию и рассчитаем поставку.</p>
+        </div>
+        <a href="../kontakty/" class="btn btn-cta">Запросить цену →</a>
       </div>
     </section>
 
