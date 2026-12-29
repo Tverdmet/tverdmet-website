@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 320">
+  <defs>
+    <linearGradient id="hot" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#960F00"/>
+      <stop offset="0.5" stop-color="#FF7800"/>
+      <stop offset="1" stop-color="#FFD23C"/>
+    </linearGradient>
+  </defs>
+  <text x="450" y="150" text-anchor="middle" font-family="Golos, Arial, sans-serif" font-weight="850" font-size="120" letter-spacing="2"><tspan fill="#00589C">TVERD</tspan><tspan fill="url(#hot)">M</tspan><tspan fill="#00589C">ET</tspan></text>
+  <text x="450" y="230" text-anchor="middle" font-family="Golos, Arial, sans-serif" font-weight="600" font-size="40" fill="#5A5A5A">ТВЕРДМЕТ</text>
+</svg>
