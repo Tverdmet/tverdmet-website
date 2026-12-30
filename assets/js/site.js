@@ -194,14 +194,20 @@
       }
     }
 
+    var isInstant = carousel.getAttribute('data-instant') === 'true';
+
     function goToSlide(index, smooth, syncHash) {
       if (index < 0) index = 0;
       if (index >= slides.length) index = slides.length - 1;
       var targetLeft = slides[index].offsetLeft;
-      carousel.scrollTo({
-        left: targetLeft,
-        behavior: smooth ? 'smooth' : 'auto'
-      });
+      if (isInstant) {
+        carousel.scrollLeft = targetLeft;
+      } else {
+        carousel.scrollTo({
+          left: targetLeft,
+          behavior: smooth ? 'smooth' : 'auto'
+        });
+      }
       updateUI(index, syncHash !== false);
     }
 
