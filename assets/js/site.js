@@ -362,6 +362,148 @@
   }
 
   // =========================================================================
+  // 4b. Tiled Model Gallery Page (Cutter Picks 59 & Wear Protection 39)
+  // =========================================================================
+  function initTiledModelCatalog() {
+    var listWrap = document.getElementById('model-series-list');
+    if (!listWrap) return;
+
+    var blocks = Array.prototype.slice.call(listWrap.querySelectorAll('.model-series-block'));
+    if (!blocks.length) return;
+
+    var sidebarItems = Array.prototype.slice.call(document.querySelectorAll('.series-filter-item'));
+    var searchInput = document.getElementById('catalog-search');
+    var searchClear = document.getElementById('catalog-search-clear');
+    var resetBtn = document.getElementById('sidebar-reset-btn');
+    var searchSummary = document.getElementById('catalog-search-summary');
+    var mainStatus = document.getElementById('catalog-main-status');
+    var emptyGlobal = document.getElementById('model-empty-global');
+
+    var totalAll = 0;
+    var blockData = blocks.map(function (blk) {
+      var cards = Array.prototype.slice.call(blk.querySelectorAll('.model-card'));
+      totalAll += cards.length;
+      return {
+        el: blk,
+        slug: blk.id,
+        total: cards.length,
+        cards: cards.map(function (card) {
+          var raw = card.getAttribute('data-search') || card.textContent || '';
+          return {
+            el: card,
+            norm: normalizeQuery(raw),
+            compact: compactQuery(raw)
+          };
+        })
+      };
+    });
+
+    function setActiveSidebar(idx) {
+      sidebarItems.forEach(function (item, i) {
+        item.classList.toggle('active', i === idx);
+      });
+    }
+
+    sidebarItems.forEach(function (item, idx) {
+      item.addEventListener('click', function () {
+        setActiveSidebar(idx);
+      });
+    });
+
+    function applySearch(rawVal) {
+      var qNorm = normalizeQuery(rawVal);
+      var qCompact = compactQuery(rawVal);
+      if (qNorm === '—' || qNorm === '-') {
+        qNorm = '';
+        qCompact = '';
+      }
+
+      if (searchClear) {
+        searchClear.classList.toggle('visible', rawVal.trim().length > 0);
+      }
+
+      var totalMatched = 0;
+      blockData.forEach(function (b, idx) {
+        var matched = 0;
+        if (!qNorm) {
+          b.cards.forEach(function (c) { c.el.hidden = false; });
+          matched = b.total;
+          b.el.hidden = false;
+        } else {
+          var tokens = qNorm.split(' ').filter(Boolean);
+          b.cards.forEach(function (c) {
+            var ok = false;
+            if (tokens.length <= 1) {
+              ok = c.norm.indexOf(qNorm) !== -1 || (qCompact.length >= 2 && c.compact.indexOf(qCompact) !== -1);
+            } else {
+              ok = tokens.every(function (t) { return c.norm.indexOf(t) !== -1; }) ||
+                   (qCompact.length >= 3 && c.compact.indexOf(qCompact) !== -1);
+            }
+            c.el.hidden = !ok;
+            if (ok) matched++;
+          });
+          b.el.hidden = (matched === 0);
+        }
+        totalMatched += matched;
+
+        var item = sidebarItems[idx];
+        if (item) {
+          item.classList.toggle('no-matches', Boolean(qNorm) && matched === 0);
+          var badge = item.querySelector('.series-filter-badge');
+          if (badge) {
+            badge.textContent = qNorm ? (matched + '/' + b.total) : String(b.total);
+          }
+        }
+      });
+
+      if (emptyGlobal) {
+        emptyGlobal.classList.toggle('visible', totalMatched === 0);
+      }
+
+      var summaryText = qNorm
+        ? ('Найдено: ' + totalMatched + ' из ' + totalAll)
+        : ('Всего моделей: ' + totalAll);
+      if (searchSummary) searchSummary.textContent = summaryText;
+      if (mainStatus) mainStatus.textContent = summaryText;
+    }
+
+    if (searchInput) {
+      searchInput.addEventListener('input', function () {
+        applySearch(searchInput.value);
+      });
+    }
+
+    if (searchClear && searchInput) {
+      searchClear.addEventListener('click', function () {
+        searchInput.value = '';
+        applySearch('');
+        searchInput.focus();
+      });
+    }
+
+    if (resetBtn) {
+      resetBtn.addEventListener('click', function () {
+        if (searchInput) searchInput.value = '';
+        applySearch('');
+        setActiveSidebar(0);
+      });
+    }
+
+    var params = new URLSearchParams(window.location.search);
+    var initQ = params.get('q');
+    if (initQ && searchInput) {
+      searchInput.value = initQ;
+      applySearch(initQ);
+    }
+
+    var initialHash = (window.location.hash || '').replace(/^#/, '');
+    if (initialHash) {
+      var hashIdx = blockData.findIndex(function (b) { return b.slug === initialHash; });
+      if (hashIdx !== -1) setActiveSidebar(hashIdx);
+    }
+  }
+
+  // =========================================================================
   // 5. Global Search on /produktsiya/
   // =========================================================================
   function initGlobalSearch() {
@@ -481,6 +623,7 @@
     initCookieBanner();
     initMobileNav();
     initCategoryCatalog();
+    initTiledModelCatalog();
     initGlobalSearch();
   });
 })();
