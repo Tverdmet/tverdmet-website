@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="Тяжёлая техника Tverdmet в карьере и дорожном строительстве">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F7FBFF"/>
+      <stop offset="100%" stop-color="#E6F1FC"/>
+    </linearGradient>
+    <linearGradient id="benchDark" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#00589C"/>
+      <stop offset="100%" stop-color="#07345E"/>
+    </linearGradient>
+    <linearGradient id="benchMid" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2B7EC9"/>
+      <stop offset="100%" stop-color="#00589C"/>
+    </linearGradient>
+    <clipPath id="cardClip">
+      <rect x="0" y="0" width="800" height="500" rx="16"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#cardClip)">
+    <!-- Sky background -->
+    <rect width="800" height="500" fill="url(#sky)"/>
+
+    <!-- Soft clouds -->
+    <path d="M510 56 H600 A14 14 0 0 0 586 42 H566 A18 18 0 0 0 532 40 A12 12 0 0 0 510 56 Z" fill="#FFFFFF" opacity="0.9"/>
+    <path d="M220 78 H292 A10 10 0 0 0 282 68 H266 A13 13 0 0 0 240 66 A9 9 0 0 0 220 78 Z" fill="#FFFFFF" opacity="0.85"/>
+    <path d="M640 82 H740 A14 14 0 0 0 726 68 H700 A18 18 0 0 0 666 64 A12 12 0 0 0 640 82 Z" fill="#FFFFFF" opacity="0.85"/>
+
+    <!-- Distant mountain silhouettes -->
+    <polygon points="110,330 245,155 340,225 430,118 565,245 690,150 800,240 800,360 110,360" fill="#D5E8FA"/>
+    <polygon points="245,155 292,225 340,225 275,180" fill="#BDD9F5"/>
+    <polygon points="430,118 475,240 565,245 495,165" fill="#B8D6F3"/>
+    <polygon points="690,150 740,240 800,240 730,185" fill="#A9CCF0"/>
+
+    <!-- Upper quarry terrace & tunnel portal -->
+    <polygon points="420,242 800,192 800,256 420,272" fill="#8ABCEB"/>
+    <polygon points="440,246 800,210 800,264 440,268" fill="#4692D6"/>
+    <!-- Quarry wall vertical striations -->
+    <g stroke="#00589C" stroke-width="2" opacity="0.28">
+      <line x1="650" y1="216" x2="650" y2="258"/>
+      <line x1="675" y1="214" x2="675" y2="258"/>
+      <line x1="705" y1="210" x2="705" y2="258"/>
+      <line x1="735" y1="206" x2="735" y2="258"/>
+      <line x1="765" y1="202" x2="765" y2="258"/>
+    </g>
+    <!-- Tunnel arch on upper bench -->
+    <path d="M510 264 V216 A32 32 0 0 1 574 216 V264 Z" fill="#072747"/>
+    <path d="M522 264 V220 A20 20 0 0 1 562 220 V264 Z" fill="#041930"/>
+
+    <!-- Road milling / surface miner on upper right bench -->
+    <g transform="translate(602, 224)">
+      <!-- Tracks -->
+      <rect x="6" y="28" width="22" height="10" rx="4" fill="#072747"/>
+      <rect x="52" y="28" width="22" height="10" rx="4" fill="#072747"/>
+      <!-- Body -->
+      <rect x="10" y="10" width="60" height="20" rx="3" fill="#00589C"/>
+      <rect x="20" y="14" width="22" height="8" rx="1.5" fill="#DCEBFB"/>
+      <!-- Conveyor boom -->
+      <polygon points="68,16 112,-2 115,4 70,22" fill="#072747"/>
+      <!-- Cutting drum wheel -->
+      <circle cx="40" cy="30" r="9" fill="#041930" stroke="#7EB8EC" stroke-width="2"/>
+    </g>
+
+    <!-- Middle quarry bench (white haul road + blue cut face) -->
+    <polygon points="270,312 800,262 800,322 270,336" fill="#FFFFFF"/>
+    <polygon points="270,334 800,308 800,368 270,382" fill="url(#benchMid)"/>
+    <!-- Haul road curve -->
+    <path d="M350 326 Q530 302 680 318 Q740 325 800 320 L800 338 Q710 344 630 334 Q490 318 330 344 Z" fill="#E9F3FC"/>
+
+    <!-- Bulldozer on middle-right bench -->
+    <g transform="translate(532, 286)">
+      <!-- Track assembly -->
+      <rect x="16" y="28" width="46" height="13" rx="6" fill="#072747"/>
+      <circle cx="24" cy="34.5" r="4" fill="#7EB8EC"/>
+      <circle cx="54" cy="34.5" r="4" fill="#7EB8EC"/>
+      <!-- Chassis & cab -->
+      <rect x="22" y="14" width="38" height="16" rx="2" fill="#00589C"/>
+      <polygon points="26,14 31,4 46,4 48,14" fill="#072747"/>
+      <rect x="32" y="6" width="11" height="7" rx="1" fill="#DCEBFB"/>
+      <!-- Dozer blade on left -->
+      <path d="M4,20 Q12,28 8,40 L16,40 L18,22 Z" fill="#072747"/>
+      <line x1="12" y1="32" x2="26" y2="30" stroke="#072747" stroke-width="3"/>
+    </g>
+
+    <!-- Wheel Loader on middle-left bench -->
+    <g transform="translate(332, 294)">
+      <!-- Wheels -->
+      <circle cx="22" cy="40" r="11" fill="#072747"/>
+      <circle cx="22" cy="40" r="4.5" fill="#DCEBFB"/>
+      <circle cx="62" cy="40" r="11" fill="#072747"/>
+      <circle cx="62" cy="40" r="4.5" fill="#DCEBFB"/>
+      <!-- Body -->
+      <rect x="16" y="20" width="48" height="18" rx="3" fill="#00589C"/>
+      <polygon points="24,20 28,8 44,8 48,20" fill="#072747"/>
+      <rect x="30" y="10" width="12" height="8" rx="1" fill="#DCEBFB"/>
+      <!-- Loader arms & bucket -->
+      <line x1="56" y1="22" x2="82" y2="32" stroke="#072747" stroke-width="4" stroke-linecap="round"/>
+      <path d="M80,24 L98,38 L78,46 L74,34 Z" fill="#072747"/>
+      <!-- Rock pile -->
+      <path d="M92,46 Q106,30 120,40 Q132,32 146,46 Z" fill="#0A3A6A"/>
+    </g>
+
+    <!-- Lower quarry floor -->
+    <polygon points="0,388 800,364 800,452 0,452" fill="#FFFFFF"/>
+    <polygon points="0,446 800,432 800,500 0,500" fill="url(#benchDark)"/>
+    <!-- Crisp geometric road stripes at bottom -->
+    <polygon points="0,470 290,458 340,500 0,500" fill="#072747"/>
+    <polygon points="360,455 560,448 520,500 320,500" fill="#2B7EC9" opacity="0.45"/>
+    <polygon points="620,445 800,438 800,500 580,500" fill="#041E38"/>
+
+    <!-- Foreground Hero Excavator (left) -->
+    <g transform="translate(36, 232)">
+      <!-- Undercarriage / track frame -->
+      <rect x="12" y="182" width="114" height="28" rx="13" fill="#072747"/>
+      <rect x="20" y="188" width="98" height="16" rx="8" fill="#00589C"/>
+      <circle cx="30" cy="196" r="6" fill="#DCEBFB"/>
+      <circle cx="52" cy="196" r="4.5" fill="#DCEBFB"/>
+      <circle cx="72" cy="196" r="4.5" fill="#DCEBFB"/>
+      <circle cx="92" cy="196" r="4.5" fill="#DCEBFB"/>
+      <circle cx="108" cy="196" r="6" fill="#DCEBFB"/>
+
+      <!-- Turntable -->
+      <rect x="44" y="170" width="46" height="14" fill="#041E38"/>
+
+      <!-- Main house & counterweight -->
+      <path d="M10,144 L96,144 L106,172 L10,172 Z" fill="#00589C"/>
+      <rect x="10" y="144" width="32" height="28" rx="4" fill="#072747"/>
+      <rect x="16" y="150" width="18" height="4" rx="1" fill="#7EB8EC"/>
+      <rect x="16" y="158" width="18" height="4" rx="1" fill="#7EB8EC"/>
+
+      <!-- Operator Cab -->
+      <path d="M56,104 L92,104 L98,144 L54,144 Z" fill="#FFFFFF" stroke="#072747" stroke-width="3"/>
+      <polygon points="62,110 86,110 90,136 60,136" fill="#CBE3FA"/>
+      <line x1="74" y1="110" x2="74" y2="136" stroke="#072747" stroke-width="2"/>
+
+      <!-- Heavy Boom -->
+      <path d="M92,150 L178,56 L196,68 L112,164 Z" fill="#2B7EC9" stroke="#072747" stroke-width="3" stroke-linejoin="round"/>
+      <!-- Hydraulic cylinder on boom -->
+      <line x1="94" y1="138" x2="148" y2="80" stroke="#072747" stroke-width="5" stroke-linecap="round"/>
+      <line x1="126" y1="104" x2="152" y2="76" stroke="#DCEBFB" stroke-width="2.5" stroke-linecap="round"/>
+
+      <!-- Stick / Arm -->
+      <path d="M180,58 L244,116 L232,126 L168,72 Z" fill="#00589C" stroke="#072747" stroke-width="3" stroke-linejoin="round"/>
+      <!-- Top cylinder -->
+      <line x1="138" y1="74" x2="196" y2="62" stroke="#072747" stroke-width="4" stroke-linecap="round"/>
+
+      <!-- Bucket with visible teeth -->
+      <path d="M234,116 L264,124 L256,162 L214,158 L216,136 Z" fill="#072747"/>
+      <!-- Bucket teeth (Tverdmet accent) -->
+      <polygon points="214,158 202,164 214,150" fill="#2B7EC9"/>
+      <polygon points="224,159 214,167 224,152" fill="#2B7EC9"/>
+      <polygon points="236,160 226,168 236,153" fill="#2B7EC9"/>
+      <!-- Rock load in bucket -->
+      <circle cx="236" cy="138" r="8" fill="#041930"/>
+      <circle cx="246" cy="144" r="7" fill="#041930"/>
+      <circle cx="228" cy="145" r="6" fill="#041930"/>
+    </g>
+
+    <!-- Foreground Heavy Haul Dump Truck (center) -->
+    <g transform="translate(274, 344)">
+      <!-- Rock heap inside bed -->
+      <path d="M22,26 Q42,4 66,14 Q86,2 108,16 Q128,8 142,26 Z" fill="#072747"/>
+      <path d="M40,24 Q58,10 78,20 Q98,10 116,24 Z" fill="#00589C"/>
+
+      <!-- Dump bed -->
+      <polygon points="10,22 146,22 134,62 24,62" fill="#FFFFFF" stroke="#072747" stroke-width="3" stroke-linejoin="round"/>
+      <line x1="48" y1="22" x2="48" y2="62" stroke="#9AC5EE" stroke-width="3"/>
+      <line x1="82" y1="22" x2="82" y2="62" stroke="#9AC5EE" stroke-width="3"/>
+      <line x1="114" y1="22" x2="114" y2="62" stroke="#9AC5EE" stroke-width="3"/>
+      <!-- Canopy visor over cab -->
+      <polygon points="134,22 178,22 174,30 134,30" fill="#00589C"/>
+
+      <!-- Truck chassis -->
+      <rect x="24" y="62" width="150" height="22" rx="3" fill="#072747"/>
+      <!-- Cab -->
+      <rect x="136" y="32" width="38" height="32" rx="3" fill="#00589C"/>
+      <rect x="148" y="37" width="20" height="14" rx="1.5" fill="#DCEBFB"/>
+      <!-- Radiator grille -->
+      <rect x="164" y="56" width="12" height="24" rx="2" fill="#2B7EC9"/>
+
+      <!-- Giant rear & front wheels -->
+      <circle cx="52" cy="86" r="22" fill="#072747"/>
+      <circle cx="52" cy="86" r="10" fill="#DCEBFB"/>
+      <circle cx="52" cy="86" r="4" fill="#00589C"/>
+
+      <circle cx="144" cy="86" r="22" fill="#072747"/>
+      <circle cx="144" cy="86" r="10" fill="#DCEBFB"/>
+      <circle cx="144" cy="86" r="4" fill="#00589C"/>
+    </g>
+
+    <!-- Foreground rock clusters on right -->
+    <polygon points="560,446 610,414 665,428 715,402 785,436 800,446" fill="#00589C"/>
+    <polygon points="610,414 645,442 665,428" fill="#072747"/>
+    <polygon points="715,402 745,440 785,436" fill="#072747"/>
+  </g>
+</svg>
