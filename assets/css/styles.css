@@ -272,6 +272,69 @@ a.contact-value { color: var(--brand-blue); }
 .cookie-btn { font-family: inherit; font-size: 13.5px; font-weight: 700; padding: 10px 14px; border-radius: var(--radius-xs); border: 1.5px solid var(--brand-blue); background: #FFFFFF; color: var(--brand-blue); cursor: pointer; transition: background 0.15s ease, color 0.15s ease; }
 .cookie-btn:hover { background: var(--brand-blue); color: #FFFFFF; }
 
+/* Hero Parts Lookup Search */
+.hero-search-wrap { max-width: 580px; margin: 0 0 22px; position: relative; }
+.hero-search-wrap .search-box { max-width: 100%; border-color: rgba(255,255,255,0.28); box-shadow: 0 8px 24px rgba(8,26,44,0.28); }
+.hero-search-wrap .global-search-results { position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 40; box-shadow: 0 14px 32px rgba(8,26,44,0.24); max-height: 340px; overflow-y: auto; }
+.hero-search-hint { margin-top: 8px; font-size: 13px; color: rgba(255,255,255,0.75); }
+
+/* Selection Steps (How to Select) */
+.steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.step-card { background: #FFFFFF; border: 1px solid var(--border); border-left: 3.5px solid var(--brand-blue); border-radius: var(--radius-sm); padding: 22px; }
+.step-num { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: var(--radius-xs); background: var(--brand-blue); color: #FFFFFF; font-size: 13px; font-weight: 800; margin-bottom: 12px; }
+.step-card h3 { margin: 0 0 8px; font-size: 16.5px; font-weight: 700; color: var(--text-main); }
+.step-card p { margin: 0; font-size: 14px; color: var(--text-secondary); line-height: 1.55; }
+
+/* Process & QC Schematic Band (Dark Navy Technical Line-Art + Blue #00589C Accents) */
+.qc-band { background: var(--navy-900); color: #FFFFFF; padding: 58px 0; }
+.qc-band .section-title { color: #FFFFFF; }
+.qc-band .section-subtitle { color: rgba(255,255,255,0.78); }
+.qc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 26px; }
+.qc-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12); border-top: 3px solid var(--brand-blue); border-radius: var(--radius-sm); padding: 20px; }
+.qc-card-svg { height: 64px; margin-bottom: 14px; display: flex; align-items: center; }
+.qc-card-svg svg { width: 64px; height: 64px; }
+.qc-card h3 { margin: 0 0 8px; font-size: 15.5px; font-weight: 700; color: #FFFFFF; }
+.qc-card p { margin: 0; font-size: 13.5px; color: rgba(255,255,255,0.76); line-height: 1.52; }
+
+/* Light Materials & QC Strip (for Category Pages) */
+.cat-qc-card { background: #FFFFFF; border: 1px solid var(--border); border-left: 4px solid var(--brand-blue); border-radius: var(--radius-md); padding: 26px; display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 28px; align-items: center; }
+.cat-qc-card h2 { margin: 0 0 10px; font-size: 21px; font-weight: 800; color: var(--text-main); }
+.cat-qc-card p { margin: 0 0 14px; font-size: 14.5px; color: var(--text-secondary); line-height: 1.6; }
+.cat-qc-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px 18px; }
+.cat-qc-list li { position: relative; padding-left: 18px; font-size: 13.8px; color: var(--text-main); font-weight: 500; }
+.cat-qc-list li::before { content: ''; position: absolute; left: 0; top: 8px; width: 8px; height: 8px; border-radius: 2px; background: var(--brand-blue); }
+.cat-qc-diagram { background: var(--bg-muted); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 18px; display: flex; align-items: center; justify-content: center; }
+.cat-qc-diagram svg { width: 100%; max-width: 300px; height: auto; }
+
+/* Table Row Quote Action */
+.td-quote { white-space: nowrap; text-align: right; }
+.row-quote-btn { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: var(--radius-xs); border: 1px solid var(--brand-blue); color: var(--brand-blue); font-size: 12px; font-weight: 700; background: #FFFFFF; transition: background 0.14s ease, color 0.14s ease; }
+.row-quote-btn:hover { background: var(--brand-blue); color: #FFFFFF; }
+.row-tg-btn { display: inline-flex; align-items: center; padding: 4px 7px; margin-left: 4px; border-radius: var(--radius-xs); border: 1px solid var(--border-strong); color: var(--text-secondary); font-size: 11.5px; font-weight: 700; background: #FFFFFF; }
+.row-tg-btn:hover { border-color: var(--brand-blue); color: var(--brand-blue); }
+
+/* Parts Lookup Page (/poisk-detaley/) */
+.popular-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; align-items: center; }
+.popular-chips-label { font-size: 13px; font-weight: 600; color: var(--text-muted); margin-right: 4px; }
+.part-chip { padding: 5px 11px; border-radius: var(--radius-xs); border: 1px solid var(--border-strong); background: #FFFFFF; color: var(--brand-blue); font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; transition: all 0.14s ease; }
+.part-chip:hover { background: var(--brand-blue); border-color: var(--brand-blue); color: #FFFFFF; }
+.not-found-box { background: var(--bg-muted); border: 1px solid var(--border); border-left: 4px solid var(--brand-blue); border-radius: var(--radius-md); padding: 28px; margin-top: 32px; }
+.not-found-box h2 { margin: 0 0 10px; font-size: 21px; font-weight: 800; color: var(--text-main); }
+.not-found-box p { margin: 0 0 18px; color: var(--text-secondary); font-size: 14.5px; }
+.not-found-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 22px; }
+.not-found-step { background: #FFFFFF; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 16px; }
+.not-found-step strong { display: block; color: var(--brand-blue); font-size: 14px; margin-bottom: 4px; }
+.not-found-step span { font-size: 13.5px; color: var(--text-secondary); }
+
+/* Responsive additions */
+@media (max-width: 1080px) {
+  .qc-grid { grid-template-columns: repeat(2, 1fr); }
+  .cat-qc-card { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .steps-grid, .qc-grid, .not-found-steps, .cat-qc-list { grid-template-columns: 1fr; }
+}
+
 /* Responsive */
 @media (max-width: 1080px) {
   .category-grid, .series-cards-grid { grid-template-columns: repeat(2, 1fr); }

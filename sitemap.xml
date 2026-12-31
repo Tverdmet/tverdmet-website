@@ -2,9 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://tverdmet.com/</loc></url>
   <url><loc>https://tverdmet.com/produktsiya/</loc></url>
-  <url><loc>https://tverdmet.com/o-kompanii/</loc></url>
-  <url><loc>https://tverdmet.com/kontakty/</loc></url>
-  <url><loc>https://tverdmet.com/politika-konfidencialnosti/</loc></url>
+  <url><loc>https://tverdmet.com/poisk-detaley/</loc></url>
   <url><loc>https://tverdmet.com/koronki-i-adaptery-kovsha/</loc></url>
   <url><loc>https://tverdmet.com/nozhi-i-rezhushchie-kromki/</loc></url>
   <url><loc>https://tverdmet.com/zashchita-kovsha-ot-iznosa/</loc></url>
@@ -12,4 +10,7 @@
   <url><loc>https://tverdmet.com/gusenichnye-bashmaki/</loc></url>
   <url><loc>https://tverdmet.com/bolty-i-gayki/</loc></url>
   <url><loc>https://tverdmet.com/paltsy-i-stopory-koronok/</loc></url>
+  <url><loc>https://tverdmet.com/o-kompanii/</loc></url>
+  <url><loc>https://tverdmet.com/kontakty/</loc></url>
+  <url><loc>https://tverdmet.com/politika-konfidencialnosti/</loc></url>
 </urlset>

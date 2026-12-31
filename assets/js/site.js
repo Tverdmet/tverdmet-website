@@ -145,67 +145,96 @@
     });
   }
 
-  // 4. Global Catalog Search on /produktsiya/
+  // 4. Global Catalog Search (works on /produktsiya/, /poisk-detaley/, and Homepage Hero)
   function initGlobalSearch() {
-    var input = document.getElementById('global-parts-search');
-    var resultsEl = document.getElementById('global-search-results');
-    var clearBtn = document.getElementById('global-search-clear');
-    if (!input || !resultsEl) return;
-
+    var widgets = [
+      { input: 'global-parts-search', results: 'global-search-results', clear: 'global-search-clear' },
+      { input: 'hero-parts-search', results: 'hero-search-results', clear: 'hero-search-clear' }
+    ];
     var root = document.documentElement.getAttribute('data-root') || './';
     var indexData = null;
+    var indexLoading = false;
+    var waiters = [];
 
-    function renderResults(raw) {
-      var q = norm(raw);
-      var qc = compact(raw);
-      if (clearBtn) clearBtn.classList.toggle('visible', raw.trim().length > 0);
-      if (q.length < 2) {
-        resultsEl.hidden = true;
-        resultsEl.innerHTML = '';
-        return;
-      }
-      if (!indexData) return;
-      var hits = [];
-      for (var i = 0; i < indexData.length; i++) {
-        var it = indexData[i];
-        var hay = (it.m || '') + ' ' + (it.oem || '') + ' ' + (it.spec || '');
-        if (norm(hay).indexOf(q) !== -1 || (qc.length >= 2 && compact(hay).indexOf(qc) !== -1)) {
-          hits.push(it);
-          if (hits.length >= 20) break;
-        }
-      }
-      resultsEl.hidden = false;
-      if (!hits.length) {
-        resultsEl.innerHTML = '<div class="gs-empty">Ничего не найдено. Пришлите номер детали на info@tverdmet.com или в Telegram @tverdmet.</div>';
-        return;
-      }
-      resultsEl.innerHTML = hits.map(function (it) {
-        var href = root + it.cat + '/#' + it.series;
-        return '<a class="gs-item" href="' + href + '">' +
-          '<div>' +
-          (it.m ? '<span class="gs-m">' + it.m + '</span>' : '') +
-          (it.oem ? '<span class="gs-oem">' + it.oem + '</span>' : '') +
-          '<span class="gs-spec">' + (it.spec || '') + '</span>' +
-          '</div>' +
-          '<span>→</span></a>';
-      }).join('');
-    }
-
-    input.addEventListener('focus', function () {
-      if (indexData) return;
+    function ensureIndex(cb) {
+      if (indexData) return cb(indexData);
+      waiters.push(cb);
+      if (indexLoading) return;
+      indexLoading = true;
       fetch(root + 'assets/data/search-index.json')
         .then(function (r) { return r.json(); })
-        .then(function (d) { indexData = d; if (input.value) renderResults(input.value); })
-        .catch(function () {});
-    });
-    input.addEventListener('input', function () { renderResults(input.value); });
-    if (clearBtn) {
-      clearBtn.addEventListener('click', function () {
-        input.value = '';
-        renderResults('');
-        input.focus();
-      });
+        .then(function (d) {
+          indexData = d;
+          indexLoading = false;
+          waiters.forEach(function (fn) { fn(indexData); });
+          waiters = [];
+        })
+        .catch(function () { indexLoading = false; });
     }
+
+    widgets.forEach(function (cfg) {
+      var input = document.getElementById(cfg.input);
+      var resultsEl = document.getElementById(cfg.results);
+      var clearBtn = document.getElementById(cfg.clear);
+      if (!input || !resultsEl) return;
+
+      function renderResults(raw) {
+        var q = norm(raw);
+        var qc = compact(raw);
+        if (clearBtn) clearBtn.classList.toggle('visible', raw.trim().length > 0);
+        if (q.length < 2) {
+          resultsEl.hidden = true;
+          resultsEl.innerHTML = '';
+          return;
+        }
+        ensureIndex(function (data) {
+          var hits = [];
+          for (var i = 0; i < data.length; i++) {
+            var it = data[i];
+            var hay = (it.m || '') + ' ' + (it.oem || '') + ' ' + (it.spec || '');
+            if (norm(hay).indexOf(q) !== -1 || (qc.length >= 2 && compact(hay).indexOf(qc) !== -1)) {
+              hits.push(it);
+              if (hits.length >= 25) break;
+            }
+          }
+          resultsEl.hidden = false;
+          if (!hits.length) {
+            resultsEl.innerHTML = '<div class="gs-empty">Ничего не найдено. Пришлите номер детали или фото на <a href="mailto:info@tverdmet.com">info@tverdmet.com</a> или в <a href="https://t.me/tverdmet" target="_blank" rel="noopener noreferrer">Telegram @tverdmet</a>.</div>';
+            return;
+          }
+          resultsEl.innerHTML = hits.map(function (it) {
+            var href = root + it.cat + '/#' + it.series;
+            return '<a class="gs-item" href="' + href + '">' +
+              '<div>' +
+              (it.m ? '<span class="gs-m">' + it.m + '</span>' : '') +
+              (it.oem ? '<span class="gs-oem">' + it.oem + '</span>' : '') +
+              '<span class="gs-spec">' + (it.spec || '') + '</span>' +
+              '</div>' +
+              '<span>→</span></a>';
+          }).join('');
+        });
+      }
+
+      input.addEventListener('focus', function () { ensureIndex(function () { if (input.value) renderResults(input.value); }); });
+      input.addEventListener('input', function () { renderResults(input.value); });
+      if (clearBtn) {
+        clearBtn.addEventListener('click', function () {
+          input.value = '';
+          renderResults('');
+          input.focus();
+        });
+      }
+
+      // Clickable popular part chips
+      document.querySelectorAll('[data-fill-search="' + cfg.input + '"]').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          var val = chip.getAttribute('data-query') || chip.textContent.trim();
+          input.value = val;
+          renderResults(val);
+          input.focus();
+        });
+      });
+    });
   }
 
   document.addEventListener('DOMContentLoaded', function () {
